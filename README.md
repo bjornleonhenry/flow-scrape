@@ -1,6 +1,6 @@
-# Flow Scrape
+# Scrape Flow
 
-This is a highly customizable web scraper built with Next.js 14, PostgreSQL, Prisma, and React Flow. It enables users to create, manage, and execute complex web scraping workflows with a visual, no-code/low-code interface. The scraper comes with advanced features such as AI-based data extraction
+This is a highly customizable web scraper built with Next.js, PostgreSQL, Prisma, and React Flow. It enables users to create, manage, and execute complex web scraping workflows with a visual, no-code/low-code interface. The scraper comes with advanced features such as AI-based data extraction
 
 ## Screenshots
 
@@ -12,60 +12,101 @@ This is a highly customizable web scraper built with Next.js 14, PostgreSQL, Pri
 
 ![Screenshot 2](https://github.com/user-attachments/assets/ecf9c093-d03e-4ee0-bd71-48f1d0b38538)
 
-## Technologies Used
+## A modern, full-stack web application for building and executing automated workflows, with a focus on web scraping and data processing. Built with Next.js, TypeScript, and Prisma.
 
-- Nextjs 14 with server actions
-- React Flow
-- PostgreSQL with Neon DB
-- Puppeteer
-- Prisma
+### What's included in flow-scrape?
+
+Flow Scrape provides a comprehensive platform for creating, managing, and executing automated workflows. It features a drag-and-drop workflow builder, real-time execution tracking, and integrations with popular services.
+
+## Tech Stack
+
+- [Next.js](https://nextjs.org/): The React framework for production.
+- [TypeScript](https://www.typescriptlang.org/): JavaScript with syntax for types.
+- [Prisma](https://www.prisma.io/): Next-generation ORM for TypeScript & Node.js.
+- [PostgreSQL](https://www.postgresql.org/): Advanced open source relational database.
+- [Stripe](https://stripe.com/): Payment processing for internet businesses.
+- [Tailwind CSS](https://tailwindcss.com/): A utility-first CSS framework.
+- [shadcn/ui](https://ui.shadcn.com/): Re-usable components built on Radix UI and Tailwind CSS.
+- [NextAuth.js](https://next-auth.js.org/): Complete open source authentication solution.
 
 ## Features
+- Workflow Builder: Drag-and-drop interface to create custom workflows
+- Node-Based Editor: Visual workflow editor with various node types
+- Execution Engine: Run workflows with real-time progress tracking
+- User Authentication: Secure user management with NextAuth.js
+- Billing Integration: Stripe-powered subscription management
+- Credential Management: Secure storage of API keys and credentials
+- Analytics Dashboard: Track workflow performance and usage
+- Responsive Design: Modern UI built with Tailwind CSS and shadcn/ui
 
-- Launch Browser
+## Getting Started
 
-  - Initiates a browser instance to begin the web scraping process, enabling interaction with web pages.
+### Prerequisites
 
-- Page to HTML
+- Node.js 18+
+- PostgreSQL database
+- Stripe account for payments
 
-  - Extracts the complete HTML content of the current page for detailed analysis and processing.
+### Installation
 
-- Extract Text from Element
+1. Clone the repository:
+```bash
+git clone https://github.com/bjornleonhenry/flow-scrape.git
+cd flow-scrape
+```
 
-  - Retrieves the text content from a specified HTML element using a given CSS selector.
+2. Install dependencies:
+```bash
+npm install
+# or
+pnpm install
+```
 
-- Fill Input
+3. Set up environment variables:
+```bash
+cp .env.example .env.local
+```
 
-  - Automatically fills a specified input field with a desired value, emulating user input.
+Fill in the required environment variables:
+- `DATABASE_URL`: Your PostgreSQL connection string
+- `NEXTAUTH_SECRET`: Random secret for NextAuth.js
+- `NEXTAUTH_URL`: Your app's URL
+- `STRIPE_PUBLISHABLE_KEY`: Stripe publishable key
+- `STRIPE_SECRET_KEY`: Stripe secret key
+- `STRIPE_WEBHOOK_SECRET`: Stripe webhook secret
 
-- Click Element
+4. Set up the database:
+```bash
+npx prisma generate
+npx prisma db push
+```
 
-  - Simulates a click action on a specified HTML element, triggering any associated events or navigation.
+5. Run the development server:
+```bash
+npm run dev
+# or
+pnpm run dev
+```
 
-- Scroll to Element
+Open [http://localhost:3000](http://localhost:3000) to see the application.
 
-  - Scrolls to a specified element on the page, emulating user behavior for dynamic content loading.
+## Project Structure
 
-- Wait for Element
+```
+├── app/                    # Next.js app directory
+│   ├── (auth)/            # Authentication pages
+│   ├── (dashboard)/       # Dashboard pages
+│   ├── api/               # API routes
+│   └── globals.css        # Global styles
+├── components/            # Reusable components
+│   ├── ui/               # shadcn/ui components
+│   └── ...               # Custom components
+├── lib/                  # Utility functions and configurations
+├── prisma/               # Database schema and migrations
+├── public/               # Static assets
+└── types/                # TypeScript type definitions
+```
 
-  - Pauses the workflow until a specified element becomes visible or hidden on the page.
+## Contributing to flow-scrape
 
-- Extract Data via AI
-
-  - Uses AI to parse HTML content and extract structured data based on a custom prompt, returning JSON output.
-
-- Read JSON
-
-  - Reads and retrieves a specific key or property from a JSON object for use in workflows.
-
-- Build JSON
-
-  - Adds or updates data within an existing JSON object or creates a new one with the specified properties.
-
-- Deliver via Webhook
-
-  - Sends the scraped data to an external API endpoint through a POST request for further processing or storage.
-
-- Navigate to URL
-
-  - Navigates to a specified URL, loading the desired web page for scraping or interaction.
+Contributions are welcomed, and appreciated. If you have a feature request, please add it as an issue or make a pull request.
